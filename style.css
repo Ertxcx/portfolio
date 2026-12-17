@@ -1,0 +1,179 @@
+:root {
+  --bg: #161616; --fg: #ededed; --muted: #9a9a9a; --faint: #2a2a2a;
+}
+:root[data-theme="light"] {
+  --bg: #fbfbf9; --fg: #161616; --muted: #6b6b6b; --faint: #e6e6e2;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); }
+body {
+  margin: 0; font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 540px; margin: 0 auto; padding: 56px 20px 40px; }
+a { color: inherit; text-decoration: none; }
+
+/* Header */
+header { display: flex; align-items: center; justify-content: space-between; position: relative; }
+header h1 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+nav { display: flex; gap: 18px; align-items: center; color: var(--muted); font-size: 14px; }
+nav a:hover { color: var(--fg); }
+.theme-btn {
+  background: none; border: 0; padding: 4px; color: var(--muted); cursor: pointer; display: grid; place-items: center;
+}
+.theme-btn:hover { color: var(--fg); }
+.mascot {
+  position: absolute; left: 50%; top: 30px; transform: translateX(-50%); z-index: 1;
+  width: 52px; height: 52px; border: 0; background: none; cursor: pointer; padding: 0;
+  image-rendering: pixelated; transition: transform .25s;
+}
+.mascot:hover { transform: translateX(-50%) rotate(-8deg) translateY(-2px); }
+.mascot.pose { animation: pose .6s ease; }
+@keyframes pose { 0%{transform:translateX(-50%)} 30%{transform:translateX(-50%) translateY(-10px) rotate(10deg)} 60%{transform:translateX(-50%) rotate(-10deg)} 100%{transform:translateX(-50%)} }
+
+/* Banner */
+canvas#banner { display: block; width: 100%; height: 56px; margin: 14px 0 34px; image-rendering: pixelated; }
+
+/* Sections */
+section { display: grid; grid-template-columns: 80px 1fr; gap: 0 0; margin-bottom: 40px; }
+section > h2 { font-size: 14px; font-weight: 400; color: var(--muted); margin: 0; line-height: 27px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li a, li .row {
+  display: flex; align-items: baseline; gap: 12px; padding: 3px 0; font-size: 14px; line-height: 21px;
+}
+.title { font-weight: 600; color: var(--fg); }
+.desc { color: var(--muted); }
+.date { margin-left: auto; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+li a:hover .title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+.icon { width: 16px; height: 16px; flex: none; align-self: center; border-radius: 3px; image-rendering: pixelated; }
+.line { min-width: 0; }
+
+details summary {
+  list-style: none; cursor: pointer; color: var(--muted); font-size: 14px; padding: 10px 0 0;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary:hover { color: var(--fg); }
+details summary svg { transition: transform .2s; }
+details[open] summary svg { transform: rotate(180deg); }
+details[open] summary { padding-bottom: 6px; }
+.about { margin: 0; font-size: 14px; line-height: 23px; color: var(--muted); padding-top: 2px; }
+span.row { cursor: default; }
+details.item > summary { list-style: none; cursor: pointer; }
+details.item > summary::-webkit-details-marker { display: none; }
+details.item > summary .line::after { content: " +"; color: var(--muted); }
+details.item[open] > summary .line::after { content: " −"; }
+details.item > summary:hover .title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+ul.points { padding: 2px 0 10px 14px; border-left: 1px solid var(--faint); margin: 4px 0 4px 2px; }
+ul.points li { font-size: 13.5px; line-height: 21px; color: var(--muted); padding: 2px 0; }
+ul.points a.visit { color: var(--fg); font-size: 13px; }
+.more-link { display: inline-block; color: var(--muted); font-size: 14px; padding-top: 10px; }
+.more-link:hover { color: var(--fg); }
+
+footer { display: flex; gap: 18px; color: var(--muted); font-size: 13px; padding-top: 20px; border-top: 1px solid var(--faint); }
+footer a:hover { color: var(--fg); }
+
+/* Long name on wide screens, short name on phones */
+.name-short { display: none; }
+
+@media (max-width: 520px) {
+  section { grid-template-columns: 1fr; }
+  section > h2 { margin-bottom: 6px; }
+  .mascot { display: none; }
+  .name-full { display: none; }
+  .name-short { display: inline; }
+  li a, li .row { flex-wrap: wrap; row-gap: 0; }
+  .line { flex: 1 1 0; }
+  .date { flex-basis: 100%; margin-left: 0; font-size: 13px; }
+  ul.skills .line { grid-template-columns: 84px 1fr; }
+}
+
+/* Skills: group name in a fixed column, list beside it */
+ul.skills .line { display: grid; grid-template-columns: 88px 1fr; }
+
+/* About page */
+.page-header { padding-bottom: 18px; border-bottom: 1px solid var(--faint); margin-bottom: 44px; }
+.page-header h1 a:hover { color: var(--muted); }
+nav a.active { color: var(--fg); }
+.prose-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.prose-title h1 { color: var(--fg); font-size: 34px; letter-spacing: -.02em; margin: 0; }
+.prose { font-size: 15.5px; line-height: 1.75; color: color-mix(in srgb, var(--fg) 80%, var(--bg)); margin-bottom: 56px; }
+.prose p { margin: 0 0 16px; }
+.prose h2 { font-size: 21px; color: var(--fg); margin: 36px 0 10px; letter-spacing: -.01em; }
+.prose a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 4px; }
+.prose a:hover { text-decoration-color: var(--fg); }
+.prose strong { color: var(--fg); font-weight: 600; }
+svg.icon { width: 20px; height: 20px; border-radius: 0; }
+
+/* ---------- Pixel icon animations ----------
+   .near    = cursor within 36px (NEAR_PX in pixel.js)
+   .clicked = icon was just clicked              */
+svg.px { overflow: visible; cursor: pointer; transition: transform .2s; }
+svg.px g { transform-box: fill-box; }
+svg.px.near { transform: scale(1.15); }
+/* Light mode: outline the mostly-white icons so they don't blend into the page */
+:root[data-theme="light"] svg.px-card,
+:root[data-theme="light"] svg.px-clapper {
+  filter: drop-shadow(1px 0 0 #444) drop-shadow(-1px 0 0 #444) drop-shadow(0 1px 0 #444) drop-shadow(0 -1px 0 #444);
+}
+
+/* Wristband — near: chip glows; click: band spins, chip flashes */
+.px-wristband .g-chip { transform-origin: center; }
+.px-wristband.near .p-C rect { animation: px-glow .6s steps(2) infinite alternate; }
+.px-wristband.near .g-chip { animation: px-pulse .6s steps(3) infinite alternate; }
+.px-wristband.clicked { animation: px-spin .7s steps(8) 1; }
+.px-wristband.clicked .p-c rect, .px-wristband.clicked .p-C rect { animation: px-flash .7s steps(4) 1; }
+@keyframes px-glow  { to { fill: #ffffff; } }
+@keyframes px-pulse { to { transform: scale(1.2); } }
+@keyframes px-spin  { from { transform: scale(1.15) rotate(0); } to { transform: scale(1.15) rotate(360deg); } }
+@keyframes px-flash { 0%, 50% { fill: #ffffff; } 25%, 75% { fill: #f28c38; } }
+
+/* Card — near: signal waves blink in sequence; click: card flips over */
+.px-card .g-card { transform-origin: center; }
+.px-card.near .p-s { animation: px-blink .8s steps(1) infinite; }
+.px-card.near .p-t { animation: px-blink .8s steps(1) .4s infinite; }
+.px-card.clicked .g-card { animation: px-flip .6s steps(6) 1; }
+.px-card.clicked .p-s, .px-card.clicked .p-t { animation: px-burst .6s steps(3) 1; }
+@keyframes px-blink { 0% { opacity: 1; } 50% { opacity: .1; } }
+@keyframes px-flip  { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+@keyframes px-burst { 0% { transform: translate(0,0); } 50% { transform: translate(1px,-1px); opacity: .2; } 100% { transform: translate(0,0); } }
+
+/* Clapper — near: clapstick lifts open; click: it slams shut and the board shakes */
+.px-clapper .g-stick { transform-origin: left bottom; }
+.px-clapper.near .g-stick { transform: rotate(-22deg); transition: transform .15s steps(3); }
+.px-clapper.clicked .g-stick { animation: px-clap .5s steps(5) 1; }
+.px-clapper.clicked { animation: px-shake .5s steps(6) 1; }
+.px-clapper.clicked .p-r rect { animation: px-rec .5s steps(2) 2; }
+@keyframes px-clap  { 0% { transform: rotate(-30deg); } 40% { transform: rotate(0); } 60% { transform: rotate(-6deg); } 100% { transform: rotate(0); } }
+@keyframes px-shake { 0%, 100% { transform: scale(1.15) translate(0,0); } 25% { transform: scale(1.15) translate(-1px,1px); } 50% { transform: scale(1.15) translate(1px,-1px); } 75% { transform: scale(1.15) translate(-1px,0); } }
+@keyframes px-rec   { 50% { fill: #ffffff; } }
+
+/* Laptop — near: code types out line by line; click: screen powers off and back on */
+.px-laptop .g-screen { transform-origin: center; }
+.px-laptop.near .p-c { animation: px-type 1s steps(1) infinite; }
+.px-laptop.near .p-o { animation: px-type 1s steps(1) .5s infinite; }
+.px-laptop.clicked .g-screen { animation: px-crt .7s steps(7) 1; }
+.px-laptop.clicked { animation: px-hop .7s steps(7) 1; }
+@keyframes px-type { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes px-crt  { 0% { transform: scaleY(1); } 30% { transform: scaleY(.08); filter: brightness(3); } 60% { transform: scaleY(.08); } 100% { transform: scaleY(1); } }
+@keyframes px-hop  { 0%, 100% { transform: scale(1.15) translateY(0); } 40% { transform: scale(1.15) translateY(-4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  svg.px, svg.px * { animation: none !important; transition: none !important; }
+}
+
+/* Calculator — near: display digits flicker as if typing; click: keys press down, "=" flashes */
+.px-calculator.near .p-d { animation: px-type .7s steps(1) infinite; }
+.px-calculator.near .p-o rect { animation: px-glow .7s steps(2) infinite alternate; }
+.px-calculator.clicked .g-keys { animation: px-press .5s steps(4) 1; }
+.px-calculator.clicked .p-e rect { animation: px-flash .5s steps(4) 1; }
+.px-calculator.clicked { animation: px-hop .5s steps(5) 1; }
+@keyframes px-press { 0%, 100% { transform: translateY(0); } 30%, 60% { transform: translateY(1px); } }
+
+/* Ledger — near: the coin spins on the cover; click: the coin pops up and the book bounces */
+.px-ledger .g-coin { transform-origin: center; }
+.px-ledger.near .g-coin { animation: px-coin .8s steps(4) infinite; }
+.px-ledger.clicked .g-coin { animation: px-pop .7s steps(7) 1; }
+.px-ledger.clicked { animation: px-hop .7s steps(7) 1; }
+@keyframes px-coin { 0%, 100% { transform: scaleX(1); } 25% { transform: scaleX(.4); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(-.4); } }
+@keyframes px-pop  { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-5px); } 70% { transform: translateY(1px); } }

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Zulkarnain Imam Ibadurrahman R — AI evaluation and backend development</title>
+<meta name="description" content="AI/LLM evaluator at micro1, backend developer at GDGoC Telkom University, and owner of RFIDERS. Based in Sumedang, West Java, Indonesia.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M. Zulkarnain Imam Ibadurrahman R — AI evaluation and backend development">
+<meta property="og:description" content="AI/LLM evaluator at micro1, backend developer at GDGoC Telkom University, and owner of RFIDERS.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="pixel.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><a href="index.html" id="name"></a></h1>
+    <button class="mascot" id="mascot" aria-label="Make the mascot pose" title="Click me"></button>
+    <nav aria-label="Portfolio">
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <canvas id="banner" width="270" height="28" aria-hidden="true"></canvas>
+
+  <div id="content"></div>
+
+  <footer>
+    <a href="#contact">Contact</a>
+    <span id="year"></span>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   EDIT EVERYTHING HERE — this is the only part you need to change.
+   ===================================================================== */
+const SITE = {
+  name: "M. Zulkarnain Imam Ibadurrahman R",
+  tagline: "AI evaluation and backend development",
+
+  shortName: "M. Zulkarnain",   // shown in the header on phones
+
+  // Short intro under the banner. Set to "" to hide.
+  about: "AI/LLM evaluator at micro1, backend developer at GDGoC Telkom University, and owner of RFIDERS, an RFID/NFC access-card business. Based in Sumedang, West Java, Indonesia, and open to hybrid and remote work.",
+  aboutUrl: "about.html",
+
+  // Rows with "points" open on click to show the details.
+  work: [
+    { title: "micro1", desc: "AI/LLM evaluator & trainer", date: "2026 – Now", url: "https://micro1.ai",
+      points: [
+        "Evaluate AI model outputs for quality, alignment and safety across complex preference-ranking tasks; analyze edge cases, enforce annotation rubrics and give structured feedback.",
+        "Runway caption correction: audit and refine video-to-text captions for multimodal generative AI, correcting temporal descriptions, object accuracy and fine visual details.",
+        "Runway preference evals: side-by-side rankings of generated video on coherence, prompt adherence, motion realism and artifacts, with written rationales for RLHF and reward-model calibration.",
+      ] },
+    { title: "GDGoC Telkom University", desc: "backend developer", date: "2025 – Now", url: "",
+      points: [
+        "Build and maintain server-side applications and supporting systems for Google Developer Groups on Campus, Telkom University Bandung.",
+      ] },
+    { title: "RFIDERS", desc: "RFID/NFC access-card business", date: "2025 – Now", url: "",
+      points: [
+        "End-to-end operations for RFID/NFC keycard cloning and provisioning: custom orders for homes, boarding houses (kost) and campus access systems.",
+        "Configure and program 125 kHz / 13.56 MHz transponders and smart cards, checking UID duplication accuracy, reader compatibility and read range before dispatch.",
+        "Pricing, supplier sourcing and direct customer support across local and online marketplaces.",
+      ] },
+    { title: "Nanyang Technological University", desc: "AI audio-visual trainer", date: "2026", url: "",
+      points: [
+        "Guided AI-generated audio content to project guidelines, assessing output accuracy and flagging inconsistencies and technical errors.",
+      ] },
+    { title: "Kolega 76", desc: "event documentation & films", date: "2025 – 2026", url: "https://instagram.com/kolega76",
+      points: [
+        "Filmed and edited the promotional countdown series (official teaser, D-3, D-2, D-1).",
+        "Designed motion-graphics brand outros and transitions in Adobe After Effects.",
+        "On-site photography, videography and live coverage; edited the official aftermovie with multi-angle footage, color grading and sound design.",
+      ] },
+  ],
+
+  // First 5 show up front; the rest go under "N more projects".
+  // icon: a pixel icon name from pixel.js, or a path/URL to a small image.
+  projects: [
+    { title: "RFID wristband",   desc: "hands-free building access, no keycard needed", url: "", icon: "wristband" },
+    { title: "Custom RFID cards", desc: "custom-printed 125 kHz / 13.56 MHz access badges", url: "", icon: "card" },
+    { title: "Kolega 76 films",  desc: "teasers, countdowns and the official aftermovie", url: "https://instagram.com/kolega76", icon: "clapper" },
+    { title: "Calculator web app", desc: "scientific, financial and date calculations, in English and Indonesian", url: "", icon: "calculator" },
+    { title: "Personal finance book", desc: "records and categorizes income and expenses, with cash-flow summaries", url: "", icon: "ledger" },
+  ],
+
+  education: [
+    { title: "Telkom University", desc: "B.S. Business Management, Telecommunication & Informatics (MBTI)", date: "2025 – Now", url: "" },
+    { title: "MAS Persis Tarogong (PPI 76)", desc: "social sciences", date: "2022 – 2025", url: "" },
+  ],
+
+  activities: [
+    { title: "APTRG", desc: "member, Aeromodelling & Payload Telemetry Research Group", date: "2026 – Now", url: "",
+      points: [ "Technical research, payload telemetry development and team technology initiatives." ] },
+  ],
+
+  achievements: [
+    { title: "micro1 Outstanding Interview Performance", desc: "top-tier technical and problem-solving results in vetting for AI research and data engineering roles", date: "2026", url: "" },
+    { title: "IBCC semifinalist", desc: "International Business Case Competition, Ganesha Business Festival, ITB", date: "2026", url: "" },
+    { title: "3rd place, Best Poster Art", desc: "MBTI Art Challenge", date: "2025", url: "" },
+  ],
+
+  // From LinkedIn, grouped. Each group is one row.
+  skills: [
+    { title: "Code",      desc: "Python, JavaScript, SQL, HTML, CSS, Java, PHP, C, C#, Lua" },
+    { title: "AI",        desc: "LLM evaluation, RLHF, AI annotation, output accuracy review · Claude Code, Codex, Gemini, Ollama (local Qwen), GLM, OpenCode, Base44 · ComfyUI, Stable Diffusion" },
+    { title: "Data",      desc: "SPSS, Excel" },
+    { title: "Hardware",  desc: "RFID/NFC (125 kHz, 13.56 MHz), hardware programming, computer diagnosis and repair" },
+    { title: "Video",     desc: "DaVinci Resolve, Premiere Pro, After Effects, CapCut, Alight Motion, Topaz Video AI, drone (UAV) videography" },
+    { title: "Design",    desc: "Photoshop, Lightroom, CorelDRAW, Canva, Topaz Gigapixel AI, Blender, Unreal Engine 4, photography" },
+    { title: "Business",  desc: "business case analysis, financial management, pricing and supplier sourcing, e-commerce operations, project coordination" },
+    { title: "Languages", desc: "Indonesian (native), English (B2, professional), German and French (elementary)" },
+  ],
+
+  // Leave empty to hide the Writing section.
+  writing: [],
+  allWritingUrl: "",
+
+  elsewhere: [
+    { title: "Resume",    desc: "PDF, 2 pages",     url: "resume.pdf", download: "Resume - M. Zulkarnain Imam Ibadurrahman R.pdf" },
+    { title: "Email",     desc: "Ertxcx@gmail.com", url: "mailto:Ertxcx@gmail.com" },
+    { title: "GitHub",    desc: "@ertxcx",          url: "https://github.com/Ertxcx" },
+    { title: "Instagram", desc: "@ertxcx_",         url: "https://instagram.com/ertxcx_" },
+    { title: "LinkedIn",  desc: "M. Zulkarnain", url: "https://www.linkedin.com/in/mziir" },
+  ],
+};
+/* ===================================================================== */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";
+const iconHtml = i => !i ? ""
+  : PIXEL_ICONS[i] ? pixelSvg(i, 20)
+  : `<img class="icon" src="${esc(i)}" alt="">`;
+
+function row(it, { withIcon = false, sep = ", " } = {}) {
+  const desc = it.desc ? `<span class="desc">${sep}${esc(it.desc)}</span>` : "";
+  const date = it.date ? `<span class="date">${esc(it.date)}</span>` : "";
+  const inner = `${withIcon ? iconHtml(it.icon) : ""}<span class="line"><span class="title">${esc(it.title)}</span>${desc}</span>${date}`;
+  if (it.points && it.points.length) {
+    const visit = it.url ? `<li><a class="visit" href="${esc(it.url)}"${ext(it.url)}>Visit ↗</a></li>` : "";
+    return `<li><details class="item"><summary class="row">${inner}</summary><ul class="points">${it.points.map(p => `<li>${esc(p)}</li>`).join("")}${visit}</ul></details></li>`;
+  }
+  if (!it.url) return `<li><span class="row">${inner}</span></li>`;
+  const dl = it.download ? ` download="${esc(it.download)}"` : "";
+  return `<li><a href="${esc(it.url)}"${ext(it.url)}${dl}>${inner}</a></li>`;
+}
+const chevron = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>`;
+
+function render() {
+  document.title = `${SITE.name} — ${SITE.tagline}`;
+  document.getElementById("name").innerHTML =
+    `<span class="name-full">${esc(SITE.name)}</span><span class="name-short">${esc(SITE.shortName || SITE.name)}</span>`;
+  document.getElementById("year").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+
+  const shown = SITE.projects.slice(0, 5), more = SITE.projects.slice(5);
+  let html = "";
+  if (SITE.about) {
+    const more = SITE.aboutUrl ? `<a class="more-link" href="${esc(SITE.aboutUrl)}">More about me →</a>` : "";
+    html += `<section id="about"><h2>About</h2><div><p class="about">${esc(SITE.about)}</p>${more}</div></section>`;
+  }
+  html += `<section><h2>Work</h2><ul>${SITE.work.map(w => row(w)).join("")}</ul></section>`;
+  html += `<section><h2>Projects</h2><div><ul>${shown.map(p => row(p, { withIcon: true })).join("")}</ul>`;
+  if (more.length) html += `<details><summary>${more.length} more project${more.length > 1 ? "s" : ""} ${chevron}</summary><ul>${more.map(p => row(p, { withIcon: true })).join("")}</ul></details>`;
+  html += `</div></section>`;
+  if (SITE.education && SITE.education.length)
+    html += `<section><h2>Education</h2><ul>${SITE.education.map(e => row(e)).join("")}</ul></section>`;
+  if (SITE.activities && SITE.activities.length)
+    html += `<section><h2>Activities</h2><ul>${SITE.activities.map(a => row(a)).join("")}</ul></section>`;
+  if (SITE.achievements && SITE.achievements.length)
+    html += `<section><h2>Awards</h2><ul>${SITE.achievements.map(a => row(a)).join("")}</ul></section>`;
+  if (SITE.skills && SITE.skills.length)
+    html += `<section><h2>Skills</h2><ul class="skills">${SITE.skills.map(s => row(s, { sep: " " })).join("")}</ul></section>`;
+  if (SITE.writing && SITE.writing.length) {
+    html += `<section><h2>Writing</h2><div><ul>${SITE.writing.map(w => row(w)).join("")}</ul>`;
+    if (SITE.allWritingUrl) html += `<a class="more-link" href="${esc(SITE.allWritingUrl)}">All ${SITE.writing.length} essays →</a>`;
+    html += `</div></section>`;
+  }
+  html += `<section id="contact"><h2>Elsewhere</h2><ul>${SITE.elsewhere.map(e => row(e, { sep: " " })).join("")}</ul></section>`;
+  document.getElementById("content").innerHTML = html;
+}
+render();
+
+const root = document.documentElement;
+addEventListener("themechange", () => drawBanner());
+
+/* Mascot pose */
+const mascot = document.getElementById("mascot");
+mascot.innerHTML = pixelSvg("robot", 52, "");
+mascot.onclick = () => { mascot.classList.remove("pose"); void mascot.offsetWidth; mascot.classList.add("pose"); };
+
+/* Dithered pixel-landscape banner (generated, animated slowly) */
+const cv = document.getElementById("banner"), cx = cv.getContext("2d");
+const W = cv.width, H = cv.height;
+const bayer = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+let t = 0;
+function ridge(x, k) {
+  return H * (0.55 + 0.18 * Math.sin(x * 0.045 + k) + 0.10 * Math.sin(x * 0.13 + k * 1.7) + 0.05 * Math.sin(x * 0.31 - k));
+}
+function drawBanner() {
+  const light = root.dataset.theme === "light";
+  const sky = light ? [120, 160, 200] : [100, 140, 180];
+  const bg = light ? [251, 251, 249] : [22, 22, 22];
+  const land = light ? [40, 40, 40] : [10, 10, 10];
+  const img = cx.createImageData(W, H);
+  for (let x = 0; x < W; x++) {
+    const r = ridge(x, t);
+    for (let y = 0; y < H; y++) {
+      const i = (y * W + x) * 4;
+      let c;
+      if (y > r) {
+        c = land;
+      } else {
+        // sky brightness fades toward the ridge; dither between sky and bg
+        const v = 0.25 + 0.75 * (y / r);
+        const thresh = (bayer[y & 3][x & 3] + 0.5) / 16;
+        c = v * (0.6 + 0.4 * Math.sin(x * 0.02 + t * 0.5)) > thresh ? sky : bg;
+      }
+      img.data[i] = c[0]; img.data[i+1] = c[1]; img.data[i+2] = c[2]; img.data[i+3] = 255;
+    }
+  }
+  cx.putImageData(img, 0, 0);
+}
+drawBanner();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let onScreen = true, timer = null;
+  const sync = () => {
+    const run = onScreen && !document.hidden;
+    if (run && !timer) timer = setInterval(() => { t += 0.02; drawBanner(); }, 120);
+    if (!run && timer) { clearInterval(timer); timer = null; }
+  };
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(cv);
+  document.addEventListener("visibilitychange", sync);
+  sync();
+}
+</script>
+</body>
+</html>
